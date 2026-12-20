@@ -25,17 +25,24 @@
         localStorage.setItem(key, value);
       } catch { /* Controls also work without storage. */ }
     }
-    const savedTheme = preference('theme');
-    root.dataset.theme = ['light', 'dark'].includes(savedTheme) ? savedTheme : systemDark.matches ? 'dark' : 'light';
     const savedUI = preference('ui');
     if (['min','glass'].includes(savedUI)) root.dataset.ui = savedUI;
+    function themeKey() {
+      return root.dataset.ui === 'glass' ? 'glassTheme' : 'theme';
+    }
+    function applyTheme() {
+      const saved = preference(themeKey());
+      const fallback = root.dataset.ui === 'glass' || !systemDark.matches ? 'light' : 'dark';
+      root.dataset.theme = ['light', 'dark'].includes(saved) ? saved : fallback;
+    }
+    applyTheme();
     const palette = preference('palette');
     if (['iris','mint','rose','amber','blue'].includes(palette)) root.dataset.palette = palette;
     root.classList.add('js');
   </script>
   <link rel="stylesheet" href="colors.css">
   <link rel="stylesheet" href="style.css?v=9">
-  <script defer src="site.js?v=9"></script>
+  <script defer src="site.js?v=10"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

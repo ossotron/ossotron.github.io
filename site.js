@@ -110,7 +110,7 @@ document.addEventListener('click',event => {
     get('colors').focus({preventScroll:true});
   } else if (target.closest('#theme')) {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    preference('theme',root.dataset.theme);
+    preference(themeKey(),root.dataset.theme);
     updateControls();
   } else if (target.closest('#share')) {
     copyText(get('share'),new URL('.',location.href).href,'Profile link copied');
@@ -122,6 +122,7 @@ for (const button of modes) {
     if (mode === root.dataset.ui) return;
     const change = () => {
       root.dataset.ui = mode;
+      applyTheme();
       preference('ui', mode);
       updateControls();
     };
@@ -130,8 +131,8 @@ for (const button of modes) {
   });
 }
 systemDark.addEventListener('change', () => {
-  if (!preference('theme')) {
-    root.dataset.theme = systemDark.matches ? 'dark' : 'light';
+  if (root.dataset.ui !== 'glass' && !preference('theme')) {
+    applyTheme();
     updateControls();
   }
 });
