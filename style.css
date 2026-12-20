@@ -372,3 +372,5 @@ dialog form {text-align:right}
   :root {--md-ripple-hover-opacity:0;--md-ripple-pressed-opacity:0;--md-focus-ring-duration:0ms}
   *,*::before,*::after { animation:none!important; transition:none!important }
 }
+
+[data-ui=mat][data-theme=dark] .reddit {--badge:var(--md-sys-color-secondary-container);--symbol:var(--md-sys-color-on-secondary-container)}
