@@ -209,13 +209,6 @@ html:not(.js) .discord { cursor:text; user-select:text }
   .tile:last-child .action { grid-column:3; grid-row:1/3; align-self:center }
 }
 @media (max-width:570px) {
-  [data-ui="mat"] .hero {
-    flex-direction:column-reverse; text-align:center; gap:18px;
-    margin:clamp(24px,4svh,42px) 0 clamp(30px,4svh,48px);
-  }
-  [data-ui="mat"] .eclipse { width:clamp(110px,17svh,156px); margin-right:0; padding:4px; outline-width:2px }
-  h1 { font-size:min(18.3vw,92px) }
-  .intro p { margin-top:.35em; font-size:1.125rem }
   #share { font-size:.875rem; min-height:40px; padding:0 13px; gap:6px }
   .modes button { padding-inline:11px }
   .modes .icon { width:16px; height:16px }
@@ -233,6 +226,96 @@ html:not(.js) .discord { cursor:text; user-select:text }
   h2 { font-size:1.3rem }
   .tile { padding:15px }
   #swatches { right:-38px }
+}
+
+/* Fit Material to the space left by the browser controls and safe areas.
+   Content can still grow and scroll when the reader enlarges the text. */
+@media (max-width:700px), (max-width:1024px) and (max-height:640px),
+       (pointer:coarse) and (max-width:940px) and (max-height:840px) {
+  [data-ui="mat"] body {
+    height:100svh;
+    --edge:clamp(10px,2svh,22px);
+    padding-block:max(var(--edge),env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-bottom));
+    padding-inline:max(min(5vw,4svh),env(safe-area-inset-left),env(safe-area-inset-right));
+    container:phone / size;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+  }
+  [data-ui="mat"] header { padding:0 }
+  [data-ui="mat"] .wrap {
+    height:100%; display:grid;
+    grid-template-rows:auto 1fr auto;
+  }
+  [data-ui="mat"] main { display:contents }
+  [data-ui="mat"] .hero {
+    margin:0; justify-content:center; padding:12px 0;
+    flex-direction:column-reverse; gap:clamp(10px,1.9cqh,20px); text-align:center;
+  }
+  [data-ui="mat"] .eclipse { width:min(17cqh,162px); margin:0; padding:4px; outline-width:2px }
+  [data-ui="mat"] h1 { font-size:min(18.3vw,9.3cqh,92px) }
+  [data-ui="mat"] .intro p { font-size:clamp(1rem,2.4cqh,1.125rem); margin-top:.22em }
+  [data-ui="mat"] .section-title { margin-bottom:clamp(8px,1.5cqh,14px) }
+  [data-ui="mat"] .links { gap:clamp(7px,1.2cqh,10px) }
+  [data-ui="mat"] .tile {
+    min-height:clamp(92px,16cqh,148px);
+    padding:clamp(11px,3cqh - 6px,18px);
+    border-radius:clamp(20px,3.3cqh,26px);
+  }
+  [data-ui="mat"] .tile:last-child { min-height:0 }
+  [data-ui="mat"] .brand { width:clamp(25px,4cqh,32px) }
+  [data-ui="mat"] .action { width:clamp(25px,4cqh,31px); height:auto; aspect-ratio:1 }
+  [data-ui="mat"] .tile strong { font-size:clamp(1.125rem,2.7cqh,1.27rem) }
+  [data-ui="mat"] .handle { margin-top:1px }
+}
+
+/* On short screens the portrait sits beside the name. */
+@container phone (max-height:625px) {
+  [data-ui="mat"] .hero { flex-direction:row; text-align:left; justify-content:space-between; gap:10px }
+  [data-ui="mat"] h1 { font-size:min(12.4vw,10cqh) }
+  [data-ui="mat"] .intro p { font-size:clamp(.875rem,3.9vw,1.05rem) }
+  [data-ui="mat"] .eclipse { width:min(29cqw,20cqh); margin-right:3px; padding:3px }
+  [data-ui="mat"] .tile { min-height:clamp(88px,18cqh,112px) }
+  [data-ui="mat"] .tile:last-child { padding-block:clamp(8px,1.8cqh,12px) }
+}
+@container phone (max-height:475px) {
+  [data-ui="mat"] .hero { padding-block:6px }
+  [data-ui="mat"] .eclipse { width:16cqh }
+  [data-ui="mat"] .tile { padding:8px 12px; min-height:82px }
+  [data-ui="mat"] .section-title { margin-bottom:4px }
+}
+
+/* Landscape puts the five links beside the profile. */
+@container phone (min-width:440px) and (max-height:625px) {
+  [data-ui="mat"] .wrap {
+    grid-template-columns: minmax(0,.96fr) minmax(0,1.04fr);
+    grid-template-rows:auto 1fr;
+    column-gap:clamp(14px,4cqw,40px);
+  }
+  [data-ui="mat"] .controls { gap:4px }
+  [data-ui="mat"] .modes { padding:3px; gap:0 }
+  [data-ui="mat"] .modes button { height:clamp(30px,7.8cqw - 6px,36px); font-size:clamp(.76rem,2.5cqw,.875rem); padding-inline:clamp(4px,5cqw - 19px,14px) }
+  [data-ui="mat"] .modes .icon, [data-ui="mat"] #share .long { display:none }
+  [data-ui="mat"] .round { width:clamp(36px,7.8cqw,42px); height:auto; aspect-ratio:1 }
+  [data-ui="mat"] #swatches { right:-56px }
+  [data-ui="mat"] .hero { flex-direction:column-reverse; justify-content:center; text-align:center; gap:3cqh; padding:0 }
+  [data-ui="mat"] h1 { font-size:min(9cqw,16cqh,78px) }
+  [data-ui="mat"] .intro p { font-size:clamp(.875rem,2.2vw,1.1rem) }
+  [data-ui="mat"] .eclipse { width:min(36cqh,20cqw); margin:0 }
+  [data-ui="mat"] main > section:last-child { grid-column:2; grid-row:1/3; display:flex; flex-direction:column }
+  [data-ui="mat"] .section-title { margin-bottom:2cqh }
+  [data-ui="mat"] h2 { font-size:clamp(1.12rem,3cqw,1.55rem) }
+  [data-ui="mat"] #share { font-size:clamp(.78rem,2.7cqw,.875rem); min-height:clamp(34px,12cqh,42px); padding:0 10px; gap:6px }
+  [data-ui="mat"] .links { flex:1; grid-template-columns:1fr; grid-template-rows:repeat(5,1fr); gap:clamp(4px,1.8cqh,10px) }
+  [data-ui="mat"] .tile {
+    grid-column:1; display:flex; align-items:center; gap:clamp(6px,1.35cqw,12px);
+    min-height:34px; padding:clamp(2px,2cqh - 2px,4px) clamp(10px,2cqw,20px); border-radius:clamp(14px,5cqh,26px);
+  }
+  [data-ui="mat"] .tile:last-child { padding-block:clamp(2px,2cqh - 2px,4px) }
+  [data-ui="mat"] .brand { width:clamp(20px,min(3.4cqw,11cqh),28px); align-self:center; flex:none }
+  [data-ui="mat"] .tile strong { font-size:clamp(.95rem,2.35cqw,1.22rem) }
+  [data-ui="mat"] .handle { font-size:clamp(.75rem,1.85cqw,.95rem); margin:0 0 0 auto }
+  [data-ui="mat"] .action { width:clamp(22px,min(3.8cqw,11cqh),32px); flex:none }
+  [data-ui="mat"] .action .icon { width:15px; height:15px }
 }
 
 /* Minimal keeps the same destinations and controls with system monospace type. */
