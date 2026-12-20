@@ -378,3 +378,122 @@ dialog form {text-align:right}
 [data-ui="min"] .path {display:none}
 [data-ui="min"] .controls {width:100%;flex-wrap:nowrap}
 [data-ui="min"] .modes {margin-right:auto}
+
+/* Three-way style selector */
+#landscape {display:none}
+[data-ui=mat] .modes button:nth-child(2)[aria-pressed=false] {--corners:8px}
+@media (max-width:460px), (max-height:430px) {
+  [data-ui=mat] .controls {gap:0}
+  [data-ui=mat] .modes button {padding:0 clamp(6px,2.6vw,12px);min-width:0;gap:4px;font-size:clamp(12px,3.6vw,14px)}
+  [data-ui=mat] .round {margin-inline:2px}
+}
+@media (max-width:385px) {
+  [data-ui=mat] .modes .icon {display:none}
+  [data-ui=mat] .modes button {padding-inline:2.2vw}
+}
+
+/* Glass */
+[data-ui=glass] {
+  --bg:#b5d8f3;--ink:#10233c;--soft:#1f3852;--accent:#084f9c;
+  --pane:#ffffff85;--edge:#ffffffae;--active:#ffffffe6;
+}
+[data-ui=glass][data-theme=dark] {
+  --bg:#101d35;--ink:#fafcff;--soft:#e4efff;--accent:#c5e4ff;
+  --pane:#0f1d37a6;--edge:#ffffff44;--active:#ffffff38;
+}
+[data-ui=glass] body {
+  height:100svh;container:glass / size;
+  padding:max(10px,env(safe-area-inset-top)) max(4vw,env(safe-area-inset-left),env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom));
+  background:var(--bg);text-size-adjust:100%;-webkit-text-size-adjust:100%;
+}
+[data-ui=glass] #landscape {display:block;position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+[data-ui=glass] .wrap {
+  position:relative;max-width:1040px;height:100%;display:grid;
+  grid-template-rows:auto 1fr;
+}
+[data-ui=glass] header {padding-top:clamp(0px,2cqh - 10px,22px)}
+[data-ui=glass] .controls {width:100%;justify-content:space-between;flex-wrap:nowrap}
+[data-ui=glass] :is(.picker,.modes .icon,md-ripple,md-focus-ring,.long) {display:none}
+[data-ui=glass] .icon {fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[data-ui=glass] :is(.tile,.modes,#theme,#share) {
+  position:relative;isolation:isolate;border-radius:100px;
+  border:1px solid var(--edge);background:var(--pane);backdrop-filter:blur(14px);
+  box-shadow:0 5px 20px #0818351a;
+}
+[data-ui=glass] .modes {padding:3px}
+[data-ui=glass] .modes button {
+  font-size:clamp(.8125rem,3.6vw,.9375rem);font-weight:520;line-height:1;
+  padding:0 clamp(10px,3.5vw,22px);height:36px;border-radius:100px;
+}
+[data-ui=glass] .modes button[aria-pressed=true] {background:var(--active);box-shadow:0 1px 6px #00194222}
+[data-ui=glass] #theme .icon {width:21px}
+[data-ui=glass] main {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(12px,3.5cqh,42px);padding-bottom:clamp(0px,6cqh - 30px,60px);
+}
+[data-ui=glass] .hero {flex-direction:column-reverse;gap:clamp(8px,1.7cqh,18px);text-align:center}
+[data-ui=glass] .eclipse {
+  width:clamp(68px,19cqh,182px);border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 3px #ffffff96,0 9px 28px #10203c35;background:#090807;
+}
+[data-ui=glass] h1 {font-size:clamp(38px,7.8cqh,76px);letter-spacing:-.06em;line-height:1.05;font-weight:680}
+[data-ui=glass] .intro p {font-size:clamp(15px,2.25cqh,21px);margin-top:4px;color:var(--soft);line-height:1.35}
+[data-ui=glass] .socials {width:min(100%,520px)}
+[data-ui=glass] .section-title {padding:0 5px 10px 12px}
+[data-ui=glass] h2 {font-size:1.125rem;letter-spacing:-.025em;font-weight:620}
+[data-ui=glass] #share {padding-inline:15px;font-size:.875rem;font-weight:560}
+[data-ui=glass] #share .icon {width:18px}
+[data-ui=glass] .links {display:grid;gap:clamp(7px,1.45cqh,16px)}
+[data-ui=glass] .tile {
+  min-height:clamp(44px,8.3cqh,76px);gap:clamp(8px,3vw,18px);
+  padding:5px clamp(16px,4vw,26px);width:100%;
+}
+[data-ui=glass] .brand {width:clamp(20px,3cqh,26px);--tile:var(--bg)}
+[data-ui=glass] .action .icon {width:20px}
+[data-ui=glass] strong {font-size:clamp(1rem,2.25cqh,1.18rem);font-weight:620}
+[data-ui=glass] .handle {margin-left:auto;font-size:clamp(.8rem,3.45vw,.95rem);color:var(--soft)}
+[data-ui=glass] .tile:hover .action {transform:translate(1px,-1px)}
+[data-ui=glass] #toast {border-radius:36px;text-align:center;min-width:0}
+@container glass (height < 680px) {
+  [data-ui=glass] main {gap:12px;padding-bottom:0}
+  [data-ui=glass] .hero {flex-direction:row-reverse;gap:16px;text-align:left}
+  [data-ui=glass] .eclipse {width:min(20cqw,14cqh)}
+  [data-ui=glass] h1 {font-size:clamp(30px,10cqw,48px)}
+  [data-ui=glass] .intro p {font-size:clamp(13px,4cqw,17px)}
+  [data-ui=glass] .links {gap:6px}
+  [data-ui=glass] .section-title {padding-bottom:6px}
+}
+@container glass (width < 340px) {
+  [data-ui=glass] .tile {padding-inline:12px;gap:8px}
+  [data-ui=glass] .handle {font-size:12px}
+}
+@container glass (height < 490px) and (width > 435px) {
+  [data-ui=glass] main {display:grid;grid-template-columns:34% 1fr;gap:4cqw}
+  [data-ui=glass] .hero {flex-direction:column-reverse;text-align:center;gap:10px}
+  [data-ui=glass] .eclipse {width:min(18cqw,30cqh)}
+  [data-ui=glass] h1 {font-size:5.5cqw}
+  [data-ui=glass] .intro p {font-size:clamp(12px,2cqw,17px)}
+  [data-ui=glass] .tile {min-height:clamp(31px,13cqh,54px);padding:2px 12px;gap:7px}
+  [data-ui=glass] .links {gap:clamp(4px,1.6cqh,8px)}
+  [data-ui=glass] .handle {font-size:12px}
+  [data-ui=glass] .section-title {padding:0 0 4px 8px}
+  [data-ui=glass] #share {min-height:32px}
+  [data-ui=glass] .socials {justify-self:center}
+  [data-ui=glass] strong {font-size:.91rem}
+}
+
+/* Keep the glass engine's oversized reflection canvases out of page scrolling. */
+[data-ui=glass] .wrap {overflow:clip;overflow-clip-margin:10px;min-height:min-content}
+[data-ui=glass] .handle {color:inherit;opacity:.9}
+@container phone (min-width:430px) and (max-width:740px) and (max-height:640px) {
+  [data-ui=mat] .modes .icon {display:none}
+  [data-ui=mat] .controls .modes button {padding:0 clamp(4px,2cqw - 5px,10px);font-size:12px}
+  [data-ui=mat] .controls .round {margin:0;width:clamp(32px,7cqw,40px)}
+}
+@container phone (min-width:430px) and (max-width:500px) and (max-height:640px) {
+  [data-ui=mat] .controls {justify-content:center;gap:4px}
+  [data-ui=mat] .modes {width:100%;justify-content:center}
+  [data-ui=mat] .controls .modes button {flex:1;height:34px}
+  [data-ui=mat] .controls .round {height:32px}
+  [data-ui=mat] .eclipse {width:min(30cqh,20cqw)}
+}

@@ -46,7 +46,23 @@ function control(id, tag) {
   return replacement;
 }
 
+let disposeGlass;
+let glassVersion = 0;
+async function useGlass() {
+  const version = ++glassVersion;
+  disposeGlass?.();
+  disposeGlass = null;
+  if (root.dataset.ui !== 'glass') return;
+  try {
+    const {mountGlass} = await import('./glass.js');
+    if (version === glassVersion) disposeGlass = mountGlass();
+  } catch (error) {
+    console.warn('Using frosted CSS controls',error);
+  }
+}
+
 function updateControls() {
+  useGlass();
   useMaterialWeb();
   const theme = control('theme','md-filled-tonal-icon-button');
   const share = control('share','md-filled-button');
