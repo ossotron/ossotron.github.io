@@ -374,3 +374,7 @@ dialog form {text-align:right}
 }
 
 [data-ui=mat][data-theme=dark] .reddit {--badge:var(--md-sys-color-secondary-container);--symbol:var(--md-sys-color-on-secondary-container)}
+
+[data-ui="min"] .path {display:none}
+[data-ui="min"] .controls {width:100%;flex-wrap:nowrap}
+[data-ui="min"] .modes {margin-right:auto}
