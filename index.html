@@ -1,225 +1,209 @@
-<!DOCTYPE html>
-<html lang="en" data-ui="min">
+<!doctype html>
+<html lang="en" data-ui="mat" data-palette="iris">
 <head>
-<meta charset="utf-8">
-<script>try{var d=document.documentElement;if(localStorage.getItem("ui")==="mat")d.setAttribute("data-ui","mat");var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ossotron · socials</title>
-<meta name="description" content="ossotron: Telegram, GitHub, TikTok, Discord and Reddit in one place.">
-<meta name="theme-color" content="#8C5C2C">
-<meta property="og:type" content="website">
-<meta property="og:title" content="ossotron">
-<meta property="og:description" content="Find me on Telegram, GitHub, TikTok, Discord and Reddit.">
-<meta property="og:image" content="https://ceapeapea.github.io/preview.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ceapeapea.github.io/preview.png">
-<link rel="icon" type="image/svg+xml" href="avatar-light.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,100..900&display=swap">
-<style>
-:root{
-  --h:30;transition:--h .7s ease;
-  --p:hsl(var(--h) 52% 36%);--on-p:#fff;
-  --pc:hsl(var(--h) 95% 90%);--on-pc:hsl(var(--h) 90% 14%);
-  --sc:hsl(calc(var(--h) + 10) 42% 88%);--on-sc:hsl(var(--h) 35% 15%);
-  --tc:hsl(calc(var(--h) + 60) 60% 90%);--on-tc:hsl(calc(var(--h) + 60) 60% 15%);
-  --s:hsl(var(--h) 60% 98%);--s2:hsl(var(--h) 38% 93%);--s3:hsl(var(--h) 32% 89%);
-  --on-s:hsl(var(--h) 15% 11%);--on-sv:hsl(var(--h) 12% 30%);
-  --spring:cubic-bezier(.34,1.7,.5,1);
-  --f:"Google Sans Flex","Google Sans",system-ui,sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --p:hsl(var(--h) 90% 80%);--on-p:hsl(var(--h) 80% 20%);
-  --pc:hsl(var(--h) 55% 30%);--on-pc:hsl(var(--h) 95% 90%);
-  --sc:hsl(calc(var(--h) + 10) 25% 28%);--on-sc:hsl(var(--h) 40% 90%);
-  --tc:hsl(calc(var(--h) + 60) 35% 28%);--on-tc:hsl(calc(var(--h) + 60) 70% 90%);
-  --s:hsl(var(--h) 20% 5.5%);--s2:hsl(var(--h) 16% 15%);--s3:hsl(var(--h) 15% 19%);
-  --on-s:hsl(var(--h) 20% 90%);--on-sv:hsl(var(--h) 14% 78%);color-scheme:dark}}
-:root[data-theme="dark"]{
-  --p:hsl(var(--h) 90% 80%);--on-p:hsl(var(--h) 80% 20%);
-  --pc:hsl(var(--h) 55% 30%);--on-pc:hsl(var(--h) 95% 90%);
-  --sc:hsl(calc(var(--h) + 10) 25% 28%);--on-sc:hsl(var(--h) 40% 90%);
-  --tc:hsl(calc(var(--h) + 60) 35% 28%);--on-tc:hsl(calc(var(--h) + 60) 70% 90%);
-  --s:hsl(var(--h) 20% 5.5%);--s2:hsl(var(--h) 16% 15%);--s3:hsl(var(--h) 15% 19%);
-  --on-s:hsl(var(--h) 20% 90%);--on-sv:hsl(var(--h) 14% 78%);color-scheme:dark}
-@property --h{syntax:"<number>";inherits:true;initial-value:30}
-*{box-sizing:border-box;margin:0}
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html,body{background:var(--s)}
-body{color:var(--on-s);font:400 16px/1.5 var(--f);padding:0 20px 64px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.bg svg{position:absolute;width:var(--w);height:auto;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
-.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-header b{font-weight:700;font-size:20px}
-.tools{display:flex;align-items:center;gap:10px}
-.dot{width:28px;height:28px;padding:0;border:0;border-radius:50%;background:hsl(var(--c) 70% 55%);cursor:pointer;transition:border-radius .45s var(--spring),transform .45s var(--spring)}
-.dot[aria-pressed="true"]{border-radius:9px;box-shadow:0 0 0 3px var(--s),0 0 0 5px var(--on-sv)}
-.ib{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:24px;background:var(--sc);color:var(--on-sc);cursor:pointer;transition:border-radius .45s var(--spring),transform .45s var(--spring)}
-.ib svg{width:24px;height:24px;fill:currentColor}
-.ib:hover{border-radius:15px}.ib:active{transform:scale(.92)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--p);outline-offset:3px}
-.hero{display:block;text-align:center;padding:48px 0 8px}
-h1{transition:font-weight .6s var(--spring);font-size:clamp(56px,17vw,168px);line-height:.9;font-weight:780;letter-spacing:-.05em;font-variation-settings:"opsz" 144}
-.tag{display:inline-block;margin-top:26px;height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--tc);color:var(--on-tc);font:700 20px/1 var(--f);cursor:pointer;transition:border-radius .5s var(--spring),transform .5s var(--spring)}
-.tag:active{transform:scale(.95)}
-h1:hover{font-weight:900}
-.role{margin-top:14px;color:var(--on-sv);font-size:clamp(17px,2.6vw,24px);font-weight:500;letter-spacing:.01em}
-.tag:hover{border-radius:12px}
-.shape{position:relative;aspect-ratio:1;max-width:240px;width:100%;justify-self:center;border:0;background:none;padding:0;cursor:pointer}
-.shape svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 12s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.shape{transition:transform .5s var(--spring)}
-.shape:active{transform:scale(.92)}
-.shape i{position:absolute;inset:0;display:grid;place-items:center;font:850 clamp(80px,14vw,120px)/1 var(--f);font-style:normal;color:var(--on-pc);letter-spacing:-.05em;pointer-events:none}
-h2{font-size:clamp(28px,4.5vw,40px);font-weight:760;letter-spacing:-.02em;margin:22px 0 4px}
-.wave{height:12px;margin-top:26px;background:var(--p);opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath d='M0 6Q7-2 14 6T28 6' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/28px 12px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath d='M0 6Q7-2 14 6T28 6' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/28px 12px repeat-x;animation:wave 1.6s linear infinite}
-@keyframes wave{to{-webkit-mask-position:28px 0;mask-position:28px 0}}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-.grid .tile:last-child{grid-column:1/-1}
-@media (max-width:640px){.grid{grid-template-columns:1fr}}
-.tile{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;width:100%;min-height:96px;padding:16px 16px 16px 20px;border:0;border-radius:28px;background:var(--s2);color:var(--on-s);text-align:left;text-decoration:none;font:inherit;cursor:pointer;transition:background .25s,transform .45s var(--spring)}
-.tile:hover{background:var(--s3);transform:translateY(-2px)}
-.tile:active{transform:scale(.98)}
-.tile{animation:pop .7s var(--spring) backwards;animation-delay:calc(var(--i,0)*70ms)}
-@keyframes pop{from{opacity:0;transform:scale(.82) translateY(18px)}}
-.rip{position:absolute;border-radius:50%;background:var(--p);opacity:.18;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
-@keyframes rip{to{transform:scale(1);opacity:0}}
-.mono{flex:none;position:relative;width:60px;height:60px;display:grid;place-items:center;color:var(--on-pc)}
-.mono svg{position:relative;width:28px;height:28px;fill:currentColor}
-.mono svg.sh{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);fill:var(--pc);transition:transform .8s var(--spring)}
-.tile:hover .mono svg.sh{transform:rotate(45deg) scale(1.1)}
-.tile h3{flex:1;font-size:24px;font-weight:700;letter-spacing:-.015em}
-.go{flex:none;height:48px;line-height:48px;padding:0 24px;border-radius:24px;background:var(--p);color:var(--on-p);font-weight:600;font-size:16px;transition:border-radius .45s var(--spring)}
-.tile:hover .go{border-radius:14px}
-@media (max-width:720px){.hero{grid-template-columns:1fr}.shape{max-width:200px;order:-1;justify-self:start}.bg{opacity:.55}}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.wave,.tile,.shape svg{animation:none!important}}
-.uib{height:48px;padding:0 20px;border:0;border-radius:24px;background:var(--sc);color:var(--on-sc);font:600 15px/1 var(--f);cursor:pointer;transition:border-radius .45s var(--spring)}
-.uib:hover{border-radius:15px}
-header b{display:none}header{justify-content:flex-end}
-html[data-ui="min"]{--mbg:#fafaf8;--mfg:#1b1b1b;--mdim:#6f6f6f}
-@media (prefers-color-scheme:dark){html[data-ui="min"]{--mbg:#121212;--mfg:#d6d6d6;--mdim:#8a8a8a}}
-html[data-ui="min"][data-theme="light"]{--mbg:#fafaf8;--mfg:#1b1b1b;--mdim:#6f6f6f;color-scheme:light}
-html[data-ui="min"][data-theme="dark"]{--mbg:#121212;--mfg:#d6d6d6;--mdim:#8a8a8a;color-scheme:dark}
-.mtb{display:none}
-html[data-ui="min"],html[data-ui="min"] body{background:var(--mbg);color:var(--mfg);color-scheme:light dark}
-html[data-ui="min"] body{font:15px/1.8 ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;padding:0 20px}
-html[data-ui="min"] .bg,html[data-ui="min"] .wave,html[data-ui="min"] .shape,html[data-ui="min"] .tag,html[data-ui="min"] h2,html[data-ui="min"] header b,html[data-ui="min"] #dots,html[data-ui="min"] #theme,html[data-ui="min"] .mono,html[data-ui="min"] .go:not(#dcl){display:none}
-html[data-ui="min"] .wrap{max-width:32rem;margin:16vh auto 0}
-html[data-ui="min"] header{padding:0;height:0}
-html[data-ui="min"] .tools{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;gap:14px}
-html[data-ui="min"] .uib{height:auto;padding:0;background:none;border-radius:0;color:var(--mdim);font:inherit;text-decoration:underline;text-underline-offset:3px}
-html[data-ui="min"] .mtb{display:grid;place-items:center;order:-1;width:18px;height:18px;padding:0;border:0;background:none;color:var(--mdim);cursor:pointer}
-html[data-ui="min"] .mtb svg{width:16px;height:16px;fill:currentColor}
-@media (hover:hover){html[data-ui="min"] .mtb:hover{color:var(--mfg)}}
-@media (hover:hover){html[data-ui="min"] .uib:hover{color:var(--mfg)}}
-html[data-ui="min"] .uib:hover{border-radius:0}
-html[data-ui="min"] .hero{display:block;padding:0;text-align:left}
-html[data-ui="min"] .role{margin:0;color:var(--mdim);font:inherit;letter-spacing:0}
-html[data-ui="min"] h1,html[data-ui="min"] h1:hover{font-family:inherit;font-size:1.25rem;font-weight:700;line-height:1.4;letter-spacing:0;transition:none}
-html[data-ui="min"] .grid{display:block;margin-top:1.4rem}
-html[data-ui="min"] .tile{display:block;width:auto;min-height:0;padding:0;background:none;border:0;border-radius:0;color:inherit;font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;transform:none;animation:none;cursor:pointer;overflow:visible}
-html[data-ui="min"] *{-webkit-tap-highlight-color:transparent}
-@media (hover:hover){html[data-ui="min"] .tile:hover{color:var(--mdim)}}
-html[data-ui="min"] .tile h3{display:inline;font-family:inherit;font-size:inherit;font-weight:400;letter-spacing:0;text-transform:lowercase}
-html[data-ui="min"] #dcl{display:inline-block;height:auto;line-height:inherit;padding:0;margin-left:.8em;background:none;color:var(--mdim);font:inherit;border-radius:0;text-decoration:none;text-transform:lowercase}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ossotron · socials</title>
+  <meta name="description" content="Linux &amp; Android enthusiast. Find ossotron on Telegram, GitHub, TikTok, Reddit and Discord.">
+  <meta name="theme-color" content="#faf9f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ossotron">
+  <meta property="og:description" content="Linux &amp; Android enthusiast. All my socials in one place.">
+  <meta property="og:image" content="https://ceapeapea.github.io/preview.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ossotron with a smiling retro computer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ceapeapea.github.io/preview.png?v=2">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <script>
+    const root = document.documentElement;
+    const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    function preference(key, value) {
+      try {
+        if (value === undefined) return localStorage.getItem(key);
+        localStorage.setItem(key, value);
+      } catch { /* Controls also work without storage. */ }
+    }
+    const savedTheme = preference('theme');
+    root.dataset.theme = ['light', 'dark'].includes(savedTheme) ? savedTheme : systemDark.matches ? 'dark' : 'light';
+    if (preference('ui') === 'min') root.dataset.ui = 'min';
+    const palette = preference('palette');
+    if (['iris','mint','rose','amber','blue'].includes(palette)) root.dataset.palette = palette;
+    root.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
 </head>
 <body>
-<div class="bg" id="bg" aria-hidden="true"></div>
-<div class="wrap">
-<header>
-  <b>ossotron</b>
-  <div class="tools">
-    <button class="uib" id="ui" type="button" aria-label="Switch design">material</button>
-    <div class="tools" id="dots" role="group" aria-label="Accent color">
-      <button class="dot" style="--c:215" data-h="215" aria-pressed="false" aria-label="Blue"></button>
-      <button class="dot" style="--c:160" data-h="160" aria-pressed="false" aria-label="Green"></button>
-      <button class="dot" style="--c:340" data-h="340" aria-pressed="false" aria-label="Rose"></button>
-      <button class="dot" style="--c:30" data-h="30" aria-pressed="true" aria-label="Amber"></button>
-    </div>
-    <button class="ib" id="theme" aria-label="Toggle theme"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18V4c4.41 0 8 3.59 8 8s-3.59 8-8 8z"/></svg></button>
-    <button class="mtb" id="mt" type="button" aria-label="Toggle light/dark"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18V4c4.41 0 8 3.59 8 8s-3.59 8-8 8z"/></svg></button>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.4"/><path d="M15 4V3H5a2 2 0 0 0-2 2v11h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 0 1-10.9-10.8A9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></symbol>
+    <symbol id="paint" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19c2.3 0 2.4-1.6 1.4-3.3-1.1-1.9.2-3.3 2.4-3.3h1.5c3 0 4.2-2 4.2-4.2 0-4.6-4.6-8.2-9.5-8.2Z"/><path stroke-width="3" d="M6.3 12.1h.01M8 7.9h.01m4.3-1.3h.01M16.6 9h.01"/></symbol>
+    <symbol id="shapes" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M10.8 2.5H7a5 5 0 0 0 0 10h3.8ZM13 10.8h4a5 5 0 0 0 0-10h-4ZM11 14H7a5 5 0 0 0 0 10h4ZM13 12.5h4a5 5 0 0 1 0 10h-4Z" transform="translate(0 .6) scale(1 .92)"/></g></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m8 0h8" stroke-width="2.4"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6M7 10l-2.8 2.8a5 5 0 0 0 7 7L14 17m-4-10 2.8-2.8a5 5 0 0 1 7 7L17 14"/></symbol>
+  </svg>
+  <div class="wrap">
+    <header>
+      <svg class="mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill="var(--case,#acafff)" stroke="#222037" stroke-width="3.3" stroke-linejoin="round" d="M23 10C24-1 40-1 41 10 51 4 61 16 54 24 66 26 66 40 54 41 61 51 48 60 41 54 39 66 24 66 23 54 14 61 3 50 10 41-2 39-2 25 10 24 3 15 14 4 23 10Z"/>
+  <g stroke="#222037" stroke-width="4" stroke-linecap="round" fill="none" transform="rotate(-10 32 32)">
+    <path d="M25 24v6m14-6v6m-18 6c4 11 18 11 22 0"/>
+  </g>
+</svg>
+      <span class="path" aria-hidden="true">~/ossotron</span>
+      <div class="controls">
+        <div class="modes" role="group" aria-label="Page style">
+          <button type="button" data-mode="mat" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#shapes"/></svg>Material</button>
+          <button type="button" data-mode="min" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>Minimal</button>
+        </div>
+        <div class="picker">
+          <button class="round" type="button" id="colors" aria-label="Color palette" aria-expanded="false" aria-controls="swatches" title="Color palette">
+            <svg class="icon" aria-hidden="true"><use href="#paint"/></svg>
+          </button>
+          <div id="swatches" role="group" aria-label="Color palette" hidden>
+            <button data-color="iris" aria-label="Iris" title="Iris" style="--swatch:#b1acff"></button>
+            <button data-color="blue" aria-label="Blue" title="Blue" style="--swatch:#8cc9ff"></button>
+            <button data-color="mint" aria-label="Mint" title="Mint" style="--swatch:#89dfb6"></button>
+            <button data-color="amber" aria-label="Amber" title="Amber" style="--swatch:#ffbe70"></button>
+            <button data-color="rose" aria-label="Rose" title="Rose" style="--swatch:#ff9eb7"></button>
+          </div>
+        </div>
+        <button class="round" id="theme" type="button" aria-label="Toggle dark mode">
+          <svg class="icon" aria-hidden="true"><use href="#moon"/></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="name">
+        <div class="intro">
+          <h1 id="name">ossotron<span aria-hidden="true">.</span></h1>
+          <p>Linux &amp; Android enthusiast</p>
+        </div>
+        <div class="illustration">
+          <svg class="computer" viewBox="0 0 460 338" fill="none" stroke="var(--outline)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <path id="star" d="M0-17C2-5 4-3 14 0 4 2 2 6 0 17-2 6-4 2-14 0-4-3-2-5 0-17Z"/>
+    <path id="key" d="M2 0h9q2 0 2 2v4q0 2-2 2H2q-2 0-2-2V2q0-2 2-2Z"/>
+    <g id="row"><use href="#key"/><use href="#key" x="17"/><use href="#key" x="34"/><use href="#key" x="51"/><use href="#key" x="68"/><use href="#key" x="85"/><use href="#key" x="102"/><use href="#key" x="119"/><use href="#key" x="136"/><use href="#key" x="153"/></g>
+  </defs>
+  <!-- Floating sparks and the shadow on the desk -->
+  <ellipse cx="228" cy="293" rx="183" ry="15" fill="var(--shadow)" stroke="none"/>
+  <g stroke-width="3.4" stroke="var(--sketch)">
+    <use href="#star" x="54" y="143" fill="#ffcb52"/>
+    <use href="#star" transform="translate(373 56) scale(.87)" fill="#ffcb52"/>
+    <use href="#star" transform="translate(404 160) scale(.64)" fill="var(--case)"/>
+    <path d="M64 79 46 65M82 64 77 47M55 98l-17-3" stroke-width="5"/>
+    <path d="M373 206q8-18 23-20m-12 28 15-5" stroke-width="4.5"/>
+    <circle cx="85" cy="198" r="3" fill="var(--sketch)" stroke="none"/>
+    <circle cx="331" cy="29" r="3.2" fill="var(--sketch)" stroke="none"/>
+  </g>
+  <!-- Coiled cord -->
+  <path d="M316 231c55-22 113-7 95 18-12 16-66-1-70 27" stroke="var(--sketch)" stroke-width="5"/>
+  <path d="M125 235c-41-9-90 4-74 24 12 14 41-3 66 14" stroke="var(--sketch)" stroke-width="5"/>
+  <!-- Base, shell and cooling slots -->
+  <path d="m132 220 187-3-2 32q-1 7-10 9l-52 8-117-12q-9-1-9-10Z" fill="var(--shade)"/>
+  <path d="m131 237 127 7-2 21-118-11q-9-1-9-10Z" fill="var(--case)"/>
+  <path d="m119 75 69-12q11-2 24-1l114 8q23 2 22 25l-4 126q0 18-19 22l-59 10-135-24Z" fill="var(--shade)"/>
+  <path d="m125 77 68-12 129 8q15 1 19 8l-65 14Z" fill="var(--highlight)" stroke="none"/>
+  <path d="m277 89 61-12" stroke-width="3"/>
+  <path d="m303 163-1 49m11-51-1 49m11-51-1 49m11-51-1 48" stroke-width="5.5"/>
+  <path d="m125 75 138 8q24 1 23 25l-4 122q-1 24-23 23l-140-11q-22-2-21-24l4-120q1-24 23-23Z" fill="var(--case)"/>
+  <path d="m106 190 3-89q0-20 17-19l132 8" stroke="var(--highlight)" stroke-width="5"/>
+  <path d="m107 224q2 10 14 11l137 11q16 1 17-15l3-112" stroke="var(--shade)" stroke-width="5"/>
+  <!-- The screen -->
+  <path d="m140 97 106 6q21 2 21 21l-2 62q-1 21-21 20l-108-8q-20-1-20-20l2-63q1-19 22-18Z" fill="var(--shade)" stroke-width="3.5"/>
+  <path d="m148 106 97 6q13 1 13 15l-2 57q0 14-14 13l-102-7q-14-1-14-14l2-55q1-16 20-15Z" fill="#23243a" stroke-width="3.5"/>
+  <path d="M138 136q0-17 12-18l12 1" stroke="#54566d" stroke-width="5"/>
+  <g transform="matrix(1 .064 -.03 1 193 152)">
+    <g class="eyes" fill="#cbffdb" stroke="none">
+      <rect x="-31" y="-15" width="9" height="20" rx="4.5"/>
+      <rect x="22" y="-15" width="9" height="20" rx="4.5"/>
+    </g>
+    <path class="smile" d="M-11 6C-8 17 8 17 11 6" stroke="#cbffdb" stroke-width="5"/>
+    <path class="happy" d="M-32-3q6-13 12 0m40 0q6-13 12 0" stroke="#cbffdb" stroke-width="5"/>
+    <path d="M-40 10h8m64 0h8" stroke="#ffa7b7" stroke-width="6"/>
+  </g>
+  <circle cx="126" cy="217" r="5" fill="#a4ed9a" stroke-width="2.8"/>
+  <path d="m209 223 47 3" stroke-width="7.5"/>
+  <!-- Two little leaves -->
+  <g class="leaves">
+    <path d="M220 69q-2-20 12-32" stroke-width="5" stroke="var(--sketch)"/>
+    <path d="M221 55c0-27 18-42 54-43-1 29-20 48-54 43Z" fill="#98d782"/>
+    <path d="M219 60q-2-36-46-34 5 37 46 34Z" fill="#c2ed91"/>
+    <path d="M221 56q9-13 27-24m-29 28-23-18" stroke-width="3"/>
+  </g>
+  <!-- Keyboard and mouse -->
+  <path d="m94 263 177 13-1 13-36 24q-3 2-9 2L59 301q-7-1-7-7v-9Z" fill="var(--shade)"/>
+  <path d="m96 254 169 13q10 1 4 9l-34 25q-4 3-11 2L57 290q-9-2-3-8l34-26q3-2 8-2Z" fill="var(--highlight)"/>
+  <g transform="matrix(1 .078 -.78 .58 98 258)" stroke-width="2.5" fill="#fffaf0">
+    <use href="#row"/><use href="#row" y="13"/>
+    <use href="#key" y="26" fill="var(--case)"/><use href="#key" x="17" y="26"/>
+    <rect x="34" y="26" width="81" height="8" rx="2"/>
+    <use href="#key" x="119" y="26"/><use href="#key" x="136" y="26"/><use href="#key" x="153" y="26" fill="var(--case)"/>
+  </g>
+  <path d="M303 285q22-27 44-15c8 4 10 12 7 18q-8 16-39 14-22-2-12-17Z" fill="var(--highlight)"/>
+  <path d="M303 292q26 9 49-10c-2 13-26 20-42 16q-8-2-7-6Z" fill="var(--shade)" stroke="none"/>
+  <path d="m345 269-14 10" stroke-width="3.2"/>
+</svg>
+          <svg class="pixel" viewBox="0 0 43 36" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <path d="M19 10V6h-4V4h-2V1h5v2h2v2h1V3h2V1h6v3h-2v2h-5v4Z"/>
+  <path fill-rule="evenodd" d="M9 9h22v2h2v17h-2v2h-3v2H12v-2H9v-2H7V11h2Zm0 2v17h22V11Z"/>
+  <path d="M11 13h18v11H11Z M23 25h6v2h-6ZM7 31h19v2h2v2H5v-2h2Zm25 1h6v3h-6ZM33 24h4v2h2v3h-2v-3h-4Zm2 5h2v3h-2ZM2 12h1v2h2v1H3v2H2v-2H0v-1h2Zm36-7h1v2h2v1h-2v2h-1V8h-2V7h2Z"/>
+  <path class="pixel-eyes" fill="var(--bg)" d="M15 16h2v3h-2Zm8 0h2v3h-2Z"/>
+  <path fill="var(--bg)" d="M18 20h4v1h-4Zm-1-1h1v1h-1Zm5 0h1v1h-1Z"/>
+</svg>
+        </div>
+      </section>
+      <section aria-labelledby="socials">
+        <div class="section-title">
+          <h2 id="socials">Find me here</h2>
+          <button type="button" id="share" aria-label="Copy profile link"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copy <span class="long">profile </span>link</span></button>
+        </div>
+        <div class="links">
+        <a class="tile telegram" href="https://t.me/ceapeapea" target="_blank" rel="noopener noreferrer">
+          <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2.5c.9-.3 1.6.2 1.4 1.5l-3.5 16.5c-.3 1.2-1 1.5-2.1.9l-6.3-4.7c-.9-.7-.9-1.2 0-2l7.1-6.8c.4-.4.1-.7-.3-.4L8.2 13.9q-1.5.9-3 .3l-4-1.3c-1.2-.4-1.2-1.3.2-1.9Z"/></svg></span>
+          <strong>Telegram</strong>
+          <span class="handle">@ceapeapea</span>
+          <span class="action"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="tile github" href="https://github.com/ceapeapea" target="_blank" rel="noopener noreferrer">
+          <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+          <strong>GitHub</strong>
+          <span class="handle">@ceapeapea</span>
+          <span class="action"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="tile tiktok" href="https://www.tiktok.com/@ceapeapea" target="_blank" rel="noopener noreferrer">
+          <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1h4a5.9 5.9 0 0 0 5.6 5.6v4a10 10 0 0 1-5.6-1.8V16a7.25 7.25 0 1 1-7.3-7.3l1.2.1v4.1a3.25 3.25 0 1 0 2.1 3Z"/></svg></span>
+          <strong>TikTok</strong>
+          <span class="handle">@ceapeapea</span>
+          <span class="action"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="tile reddit" href="https://www.reddit.com/user/latency-tech" target="_blank" rel="noopener noreferrer">
+          <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="8.5" ry="6"/><circle cx="3.600" cy="11.300" r="2.100"/><circle cx="20.400" cy="11.300" r="2.100"/><circle cx="17.800" cy="3.800" r="1.700"/><path d="M12 8.200l1.200-4.400 4.500.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.800" cy="13.200" r="1.400" fill="var(--tile)"/><circle cx="15.200" cy="13.200" r="1.400" fill="var(--tile)"/><path d="M8.800 16.600c1.800 1.300 4.600 1.300 6.400 0" fill="none" stroke="var(--tile)" stroke-width="1.300" stroke-linecap="round"/></svg></span>
+          <strong>Reddit</strong>
+          <span class="handle">u/latency-tech</span>
+          <span class="action"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <button class="tile discord" type="button" id="discord" aria-label="Copy Discord handle @ceapeapea">
+          <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8.500 4.500C7.100 4.700 5.700 5.100 4.400 5.800 2 9.400 1.300 13 1.700 16.700c1.600 1.200 3.300 2 5.200 2.600L8 17.600c-.6-.2-1.200-.5-1.700-.8l.4-.3c3 1.400 7.600 1.400 10.600 0l.4.3c-.5.300-1.100.6-1.700.8l1.100 1.700c1.900-.6 3.600-1.400 5.200-2.600.5-4.100-.4-7.700-2.700-10.900-1.300-.7-2.700-1.100-4.100-1.300L15 5.600c-1.300-.2-4.700-.2-6 0zM8.700 10.500a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zm6.600 0a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400z"/></svg></span>
+          <strong>Discord</strong>
+          <span class="handle">@ceapeapea</span>
+          <span class="action"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></span>
+        </button>
+        </div>
+      </section>
+    </main>
   </div>
-</header>
-
-<section class="hero">
-  <div>
-    <h1>ossotron</h1>
-    <p class="role">linux &amp; android enthusiast</p>
-  </div>
-  
-</section>
-
-<div class="wave" aria-hidden="true"></div>
-<h2>Find me here</h2>
-<div class="grid">
-  <a class="tile" href="https://t.me/ceapeapea" target="_blank" rel="noopener noreferrer">
-    <span class="mono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.5 2.4 10.9c-1.3.5-1.3 1.3 0 1.7l4.9 1.5 1.9 5.8c.2.6.5.8.9.8s.6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3-14.4c.3-1.3-.5-2.2-1.100-2.800z"/><path d="M7.8 13.7l9.5-6-7.300 7.800" fill="none" stroke="var(--pc)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <h3>Telegram</h3><span class="go">Open</span></a>
-  <a class="tile" href="https://github.com/ceapeapea" target="_blank" rel="noopener noreferrer">
-    <span class="mono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
-    <h3>GitHub</h3><span class="go">Open</span></a>
-  <a class="tile" href="https://www.tiktok.com/@ceapeapea" target="_blank" rel="noopener noreferrer">
-    <span class="mono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9 3h3.6c.3 2.4 1.800 4 4 4.200v3.100c-1.500 0-2.900-.5-4-1.300v6.200c0 3.400-2.800 5.800-5.800 5.800-3.200 0-5.600-2.500-5.600-5.500 0-3.400 3-6 6.600-5.400v3.200c-1.900-.5-3.300.6-3.300 2.200 0 1.300 1 2.300 2.200 2.300 1.400 0 2.300-1 2.300-2.600z"/></svg></span>
-    <h3>TikTok</h3><span class="go">Open</span></a>
-  <a class="tile" href="https://www.reddit.com/user/latency-tech" target="_blank" rel="noopener noreferrer">
-    <span class="mono"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="8.5" ry="6"/><circle cx="3.600" cy="11.300" r="2.100"/><circle cx="20.400" cy="11.300" r="2.100"/><circle cx="17.800" cy="3.800" r="1.700"/><path d="M12 8.200l1.200-4.400 4.500.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.800" cy="13.200" r="1.400" fill="var(--pc)"/><circle cx="15.200" cy="13.200" r="1.400" fill="var(--pc)"/><path d="M8.800 16.600c1.800 1.300 4.600 1.300 6.400 0" fill="none" stroke="var(--pc)" stroke-width="1.300" stroke-linecap="round"/></svg></span>
-    <h3>Reddit</h3><span class="go">Open</span></a>
-  <button class="tile" id="dc" type="button">
-    <span class="mono"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8.500 4.500C7.100 4.700 5.700 5.100 4.400 5.800 2 9.400 1.300 13 1.700 16.700c1.600 1.200 3.300 2 5.200 2.600L8 17.600c-.6-.2-1.200-.5-1.700-.8l.4-.3c3 1.400 7.600 1.400 10.600 0l.4.3c-.5.300-1.100.6-1.700.8l1.100 1.700c1.900-.6 3.600-1.400 5.200-2.600.5-4.100-.4-7.700-2.700-10.900-1.300-.7-2.700-1.100-4.100-1.300L15 5.600c-1.300-.2-4.700-.2-6 0zM8.700 10.500a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zm6.600 0a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400z"/></svg></span>
-    <h3>Discord</h3><span class="go" id="dcl">Copy</span></button>
-</div>
-</div>
-
-<script>
-(function(){
-  var NS="http://www.w3.org/2000/svg";
-  function d(n,a){var s="";for(var i=0;i<140;i++){var t=i/140*Math.PI*2,r=38+a*Math.cos(n*t);
-    s+=(i?"L":"M")+(50+r*Math.cos(t)).toFixed(1)+" "+(50+r*Math.sin(t)).toFixed(1)}return s+"Z"}
-  var MS=[[9,3.4],[6,5.5],[12,2.2],[8,4],[5,6]];
-  document.querySelectorAll(".tile").forEach(function(t,i){
-    t.style.setProperty("--i",i);
-    var m=t.querySelector(".mono"),v=document.createElementNS(NS,"svg"),p=document.createElementNS(NS,"path");
-    v.setAttribute("viewBox","0 0 100 100");v.setAttribute("class","sh");
-    p.setAttribute("d",d(MS[i][0],MS[i][1]));v.appendChild(p);m.insertBefore(v,m.firstChild)});
-  var bg=document.getElementById("bg");
-  [["pc",9,3.4,"230px","left:-80px;top:10%"],["tc",6,6,"130px","left:5%;top:58%"],["sc",12,2,"100px","left:-30px;bottom:5%"],
-   ["sc",5,6,"190px","right:-70px;top:5%"],["pc",8,4,"120px","right:4%;top:46%"],["tc",3,7,"210px","right:-80px;bottom:3%"]
-  ].forEach(function(o){var v=document.createElementNS(NS,"svg"),p=document.createElementNS(NS,"path");
-    v.setAttribute("viewBox","0 0 100 100");v.style.cssText="--w:"+o[3]+";"+o[4];
-    p.setAttribute("d",d(o[1],o[2]));p.setAttribute("fill","var(--"+o[0]+")");v.appendChild(p);bg.appendChild(v)});
-  function cp(el,idle,btn){btn.addEventListener("click",function(){
-    var done=function(m){el.textContent=m;setTimeout(function(){el.textContent=idle},1800)};
-    try{navigator.clipboard.writeText("@ceapeapea").then(function(){done("Copied")},function(){done("@ceapeapea")})}
-    catch(e){done("@ceapeapea")}})}
-  cp(document.getElementById("dcl"),"Copy",document.getElementById("dc"));
-
-  function hap(){if(document.documentElement.getAttribute("data-ui")==="min")return;try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}}
-  document.querySelectorAll(".tile,.dot,.shape,.tag,.ib").forEach(function(el){el.addEventListener("pointerdown",hap)});
-  document.querySelectorAll(".tile").forEach(function(t){t.addEventListener("pointerdown",function(e){
-    if(document.documentElement.getAttribute("data-ui")==="min")return;
-    var r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,x=document.createElement("span");
-    x.className="rip";x.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(e.clientX-r.left-s/2)+"px;top:"+(e.clientY-r.top-s/2)+"px";
-    t.appendChild(x);setTimeout(function(){x.remove()},650)})});
-  var pv=document.querySelectorAll("#bg svg");
-  if(matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches)addEventListener("pointermove",function(e){
-    var dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;
-    pv.forEach(function(v,i){var s=(i%3+1)*22*(i%2?-1:1);v.style.transform="translate("+dx*s+"px,"+dy*s+"px)"})});
-  var root=document.documentElement;
-  var ui=document.getElementById("ui");
-  function setUI(m,save){root.setAttribute("data-ui",m);ui.textContent=m==="min"?"material":"minimal";try{if(save)localStorage.setItem("ui",m)}catch(e){}}
-  setUI(root.getAttribute("data-ui"));
-  ui.addEventListener("click",function(){setUI(root.getAttribute("data-ui")==="min"?"mat":"min",1)});
-  function toggleTheme(){var c=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}}
-  document.getElementById("theme").addEventListener("click",toggleTheme);
-  document.getElementById("mt").addEventListener("click",toggleTheme);
-  document.querySelectorAll(".dot").forEach(function(b){b.addEventListener("click",function(){
-    document.querySelectorAll(".dot").forEach(function(o){o.setAttribute("aria-pressed","false")});
-    b.setAttribute("aria-pressed","true");root.style.setProperty("--h",b.dataset.h)})});
-})();
-</script>
+  <div id="toast" role="status"></div>
+  <dialog aria-labelledby="manual">
+    <h2 id="manual">Copy manually</h2>
+    <input readonly aria-label="Text to copy">
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
 </body>
 </html>
