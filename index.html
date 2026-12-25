@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-ui="mat" data-palette="amber">
+<html lang="en" data-ui="eclipse" data-palette="amber">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -26,13 +26,14 @@
       } catch { /* Controls also work without storage. */ }
     }
     const savedUI = preference('ui');
-    if (['min','glass'].includes(savedUI)) root.dataset.ui = savedUI;
+    if (['min','glass','mat'].includes(savedUI)) root.dataset.ui = savedUI;
     function themeKey() {
+      if (root.dataset.ui === 'eclipse') return 'eclipseTheme';
       return root.dataset.ui === 'glass' ? 'glassTheme' : 'theme';
     }
     function applyTheme() {
       const saved = preference(themeKey());
-      const fallback = root.dataset.ui === 'glass' || !systemDark.matches ? 'light' : 'dark';
+      const fallback = root.dataset.ui === 'eclipse' ? 'dark' : root.dataset.ui === 'glass' || !systemDark.matches ? 'light' : 'dark';
       root.dataset.theme = ['light', 'dark'].includes(saved) ? saved : fallback;
     }
     applyTheme();
@@ -41,7 +42,7 @@
     root.classList.add('js');
   </script>
   <link rel="stylesheet" href="colors.css">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=11">
   <script defer src="site.js?v=10"></script>
 </head>
 <body>
@@ -68,7 +69,8 @@
       <span class="path" aria-hidden="true">~/ossotron</span>
       <div class="controls">
         <div class="modes" role="group" aria-label="Page style">
-          <button type="button" data-mode="mat" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#md-check"/></svg>Material</button>
+          <button type="button" data-mode="eclipse" aria-pressed="true">Eclipse</button>
+          <button type="button" data-mode="mat" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#md-check"/></svg>Material</button>
           <button type="button" data-mode="min" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#md-check"/></svg>Minimal</button>
           <button type="button" data-mode="glass" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#md-check"/></svg>Glass</button>
         </div>
@@ -96,6 +98,19 @@
           <p>Linux &amp; Android enthusiast</p>
         </div>
         <div class="eclipse">
+          <svg class="orbit" aria-hidden="true" viewBox="0 0 500 320">
+            <defs><path id="star" d="M0 -12 Q1 -1 9 0 Q1 1 0 12 Q-1 1 -9 0 Q-1 -1 0 -12"/></defs>
+            <g stroke="currentColor" opacity=".36" fill="none" stroke-width=".8">
+              <ellipse cx="250" cy="158" rx="232" ry="76" transform="rotate(-21 250 158)"/>
+              <circle cx="250" cy="150" r="141" stroke-dasharray="1 5"/>
+              <circle cx="250" cy="150" r="125"/>
+            </g>
+            <use href="#star" x="85" y="80"/><use href="#star" x="418" y="206"/>
+            <use href="#star" transform="translate(367 39) scale(.6)"/>
+            <use href="#star" transform="translate(139 267) scale(.55)"/>
+            <circle cx="451" cy="69" r="4" fill="var(--accent)"/>
+            <circle cx="52" cy="249" r="3"/>
+          </svg>
           <img src="eclipse.webp" alt="Eclipse, a moth silhouetted against a sun" width="768" height="768" fetchpriority="high">
         </div>
       </section>
